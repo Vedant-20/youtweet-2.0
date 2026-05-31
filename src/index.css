@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background-light text-text-light transition-colors duration-300 antialiased;
+  }
+
+  .dark body {
+    @apply bg-background-dark text-text-dark;
+  }
+}
+
+@layer components {
+  /* Glassmorphism utility */
+  .glass {
+    @apply bg-white/70 backdrop-blur-lg border border-white/20 shadow-xl;
+  }
+  
+  .dark .glass {
+    @apply bg-slate-900/70 border-slate-700/50 shadow-2xl;
+  }
+
+  /* Form Input Styling */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none text-text-light placeholder-gray-400;
+  }
+  
+  .dark .input-field {
+    @apply bg-slate-800 border-slate-700 focus:border-primary-dark focus:ring-primary-dark/30 text-text-dark placeholder-slate-500;
+  }
+
+  /* Button Styling */
+  .btn-primary {
+    @apply w-full py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold transition-all shadow-lg shadow-primary/30 hover:shadow-primary/50 active:scale-[0.98];
+  }
+  
+  .dark .btn-primary {
+    @apply from-primary-dark to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-primary-dark/20;
+  }
+}
